@@ -1,0 +1,107 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #fff;
+  flex-direction: column;
+}
+.logo {
+  display: grid;
+  grid-template-columns: repeat(3, 60px);
+  grid-template-rows: repeat(4, 60px);
+  gap: 10px;
+  position: relative;
+}
+.verde, .vermelho, .vazio {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+.verde {
+  background-color: #2ecc71;
+  animation-name: pulsarVerde;
+}
+.vermelho {
+  background-color: #e74c3c;
+  border-radius: 50%;
+  animation-name: girarVermelho;
+}
+.vazio {
+  visibility: hidden;
+}
+
+/* Texto animado */
+.texto {
+  color: black;
+  font-size: 18px;
+  text-align: center;
+  max-width: 500px;
+  opacity: 0;
+  transform: translateY(-20px); /* começa dentro da logo */
+  animation: surgirTexto 2s ease forwards;
+  animation-delay: 2s; /* espera a logo aparecer antes */
+}
+
+@keyframes surgirTexto {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(20px) scale(1);
+  }
+}
+
+/* Animações quadrados */
+@keyframes pulsarVerde {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+    background-color: #2ecc71;
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(46, 204, 113, 0.7);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    background-color: #27ae60;
+  }
+}
+@keyframes girarVermelho {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.2);
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.7);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Delay em cada quadrado */
+.logo div:nth-child(1) { animation-delay: 0.1s; }
+.logo div:nth-child(2) { animation-delay: 0.2s; }
+.logo div:nth-child(3) { animation-delay: 0.3s; }
+.logo div:nth-child(4) { animation-delay: 0.4s; }
+.logo div:nth-child(5) { animation-delay: 0.5s; }
+.logo div:nth-child(6) { animation-delay: 0.6s; }
+.logo div:nth-child(7) { animation-delay: 0.7s; }
+.logo div:nth-child(8) { animation-delay: 0.8s; }
+.logo div:nth-child(9) { animation-delay: 0.9s; }
+.logo div:nth-child(10) { animation-delay: 1.0s; }
+.logo div:nth-child(11) { animation-delay: 1.1s; }
+.logo div:nth-child(12) { animation-delay: 1.2s; }
