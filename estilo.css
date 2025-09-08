@@ -3,14 +3,26 @@
   margin: 0;
   padding: 0;
 }
+
 body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  background: #fff;
+  min-height: 100vh;
   flex-direction: column;
+  gap: 20px;
+  font-family: Arial, sans-serif;
+  padding: 20px;
 }
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  max-width: 800px;
+}
+
 .logo {
   display: grid;
   grid-template-columns: repeat(3, 60px);
@@ -18,6 +30,7 @@ body {
   gap: 10px;
   position: relative;
 }
+
 .verde, .vermelho, .vazio {
   width: 60px;
   height: 60px;
@@ -26,43 +39,76 @@ body {
   animation-iteration-count: infinite;
   animation-timing-function: ease-in-out;
 }
+
 .verde {
   background-color: #2ecc71;
   animation-name: pulsarVerde;
 }
+
 .vermelho {
   background-color: #e74c3c;
   border-radius: 50%;
   animation-name: girarVermelho;
 }
+
 .vazio {
   visibility: hidden;
 }
 
-/* Texto animado */
 .texto {
   color: black;
-  font-size: 18px;
   text-align: center;
-  max-width: 500px;
+  max-width: 600px;
+}
+
+.texto h1, .texto h2 {
+  margin: 10px 0;
   opacity: 0;
-  transform: translateY(-20px); /* começa dentro da logo */
-  animation: surgirTexto 2s ease forwards;
-  animation-delay: 2s; /* espera a logo aparecer antes */
+  animation: surgirTexto 1s ease forwards;
+}
+
+.texto h2 {
+  animation-delay: 2s;
+  font-size: 1.2rem;
+}
+
+.texto h1 {
+  animation-delay: 2.5s;
+  font-size: 1.8rem;
+  color: black;
+}
+
+.divulgacao {
+  text-align: center;
+  max-width: 700px;
+  opacity: 0;
+  animation: surgirTexto 1s ease forwards;
+  animation-delay: 3s;
+}
+
+.divulgacao h2 {
+  margin: 15px 0;
+  font-size: 1.1rem;
+  font-weight: normal;
+  line-height: 1.5;
+  color:black;
+}
+
+.divulgacao h2 strong {
+  font-weight: 600;
 }
 
 @keyframes surgirTexto {
   0% {
     opacity: 0;
-    transform: translateY(-20px) scale(0.8);
+    transform: translateY(-20px) scale(0.95);
   }
   100% {
     opacity: 1;
-    transform: translateY(20px) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
-/* Animações quadrados */
 @keyframes pulsarVerde {
   0% {
     transform: scale(1);
@@ -79,6 +125,7 @@ body {
     background-color: #27ae60;
   }
 }
+
 @keyframes girarVermelho {
   0% {
     transform: rotate(0deg);
@@ -92,7 +139,7 @@ body {
   }
 }
 
-/* Delay em cada quadrado */
+/* Atrasos de animação para cada elemento da logo */
 .logo div:nth-child(1) { animation-delay: 0.1s; }
 .logo div:nth-child(2) { animation-delay: 0.2s; }
 .logo div:nth-child(3) { animation-delay: 0.3s; }
@@ -105,3 +152,56 @@ body {
 .logo div:nth-child(10) { animation-delay: 1.0s; }
 .logo div:nth-child(11) { animation-delay: 1.1s; }
 .logo div:nth-child(12) { animation-delay: 1.2s; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .logo {
+    grid-template-columns: repeat(3, 50px);
+    grid-template-rows: repeat(4, 50px);
+  }
+  
+  .verde, .vermelho, .vazio {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .texto h2 {
+    font-size: 1rem;
+  }
+  
+  .texto h1 {
+    font-size: 1.5rem;
+  }
+  
+  .divulgacao h2 {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    grid-template-columns: repeat(3, 40px);
+    grid-template-rows: repeat(4, 40px);
+  }
+  
+  .verde, .vermelho, .vazio {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .texto h2 {
+    font-size: 0.9rem;
+  }
+  
+  .texto h1 {
+    font-size: 1.3rem;
+  }
+  
+  .divulgacao h2 {
+    font-size: 0.9rem;
+  }
+  
+  .divulgacao {
+    max-width: 100%;
+  }
+}
